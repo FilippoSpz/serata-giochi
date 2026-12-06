@@ -1,6 +1,6 @@
 # Serata Giochi
 
-Webapp per **condurre** e **gestire** la serata: quattro giochi, due squadre, punteggi in tempo
+Web app per condurre e gestire la serata: quattro giochi, due squadre, punteggi in tempo
 reale. I contenuti sono trascritti da `lista-giochi.pdf` e restano modificabili dall'app.
 
 - **React 19 + TypeScript + Vite**, nessuna dipendenza a runtime oltre React.
@@ -65,9 +65,9 @@ normalizzando i nomi in slug ASCII (`Persone famose/1. Zendaya/` → `persone/ze
 | Indizi audio, 2 per brano da 5 secondi (48 file) | ~9 MB | sì |
 | Brani completi (24 file) | ~219 MB | sì |
 
-Tutto il materiale sta nel repository, quindi la webapp pubblicata e’ autosufficiente. I brani
-completi pesano da soli ~219 MB: se un giorno servisse alleggerire il deploy, escluderli da
-`.gitignore` fa degradare l’app con grazia (mostra titolo e artista senza far partire l’audio).
+Tutto il materiale sta nel repository, quindi la web app pubblicata è autosufficiente. I brani
+completi pesano da soli ~219 MB: per alleggerire il deploy si possono aggiungere a
+`.gitignore`, e l'app continua a funzionare (mostra titolo e artista senza far partire l'audio).
 
 Se cambi la cartella sorgente:
 
@@ -106,16 +106,15 @@ nemmeno scritto in `.git/config` né passato sulla riga di comando: git lo ricev
 credential helper temporaneo che lo legge dall'ambiente del processo. In caso di errore, il token
 viene mascherato prima di stampare l'output di git.
 
-Serve un [fine-grained token](https://github.com/settings/personal-access-tokens/new) con
+Serve un [token fine-grained](https://github.com/settings/personal-access-tokens/new) con
 **Administration: Read and write** (per creare il repo) e **Contents: Read and write** (per il
-push); in alternativa un token classic con il solo scope `repo`. È revocabile in qualsiasi
-momento. Lo script è rieseguibile: se il repo esiste già, salta la creazione e fa solo il push.
+push); in alternativa un token classic con il solo scope `repo`. Lo script è rieseguibile: se il repo esiste già, salta la creazione e fa solo il push.
 
 ## Deploy su Netlify
 
 `netlify.toml` è già configurato (build `npm run build`, publish `dist`, redirect SPA, cache dei
 media). Da Netlify: **Add new site → Import an existing project**, scegli il repository, e i
-valori vengono letti dal file — non serve impostare nulla a mano. Funziona anche con repo privati.
+valori vengono letti dal file, senza impostare nulla a mano. Funziona anche con repo privati.
 
 ---
 
